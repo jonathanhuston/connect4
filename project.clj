@@ -12,5 +12,7 @@
   :jvm-opts ["-Dapple.awt.application.appearance=NSAppearanceNameDarkAqua"]
   :target-path "target/%s"
   :profiles {:uberjar {:aot :all}
+             ; no auto-clean, so building the GUI jar keeps the CLI jar in target/
              :gui {:main connect4.gui
-                   :uberjar-name "connect4-gui.jar"}})
+                   :uberjar-name "connect4-gui.jar"
+                   :auto-clean false}})
