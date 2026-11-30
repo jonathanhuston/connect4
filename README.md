@@ -30,6 +30,17 @@ The GUI always searches at depth 3 and takes no command line options.
 
 Requires JDK 17 or newer and Leiningen. The GUI is not available in the Docker image.
 
+### Standalone GUI jar
+
+    $ lein with-profile gui uberjar
+
+builds connect4-gui.jar somewhere under target/. To start the GUI from any directory, copy the jar and the launcher script into a directory on your PATH:
+
+    $ cp "$(find target -name connect4-gui.jar)" bin/connect4-gui ~/bin/
+    $ connect4-gui
+
+The jar needs JDK 17 or newer, but not Leiningen. It can also be run directly with java -jar connect4-gui.jar.
+
 ## Options
 
 The options below apply to the terminal version.

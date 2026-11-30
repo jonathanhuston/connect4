@@ -11,4 +11,6 @@
   ; dark macOS title bar for the GUI window; ignored on other platforms
   :jvm-opts ["-Dapple.awt.application.appearance=NSAppearanceNameDarkAqua"]
   :target-path "target/%s"
-  :profiles {:uberjar {:aot :all}})
+  :profiles {:uberjar {:aot :all}
+             :gui {:main connect4.gui
+                   :uberjar-name "connect4-gui.jar"}})

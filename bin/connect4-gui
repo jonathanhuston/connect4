@@ -1,0 +1,4 @@
+#!/bin/sh
+# Expects connect4-gui.jar in the same directory as this script
+exec java -Dapple.awt.application.appearance=NSAppearanceNameDarkAqua \
+  -jar "$(dirname "$0")/connect4-gui.jar" "$@"

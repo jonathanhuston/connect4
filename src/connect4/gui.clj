@@ -1,4 +1,5 @@
 (ns connect4.gui
+  (:gen-class)
   (:require [quil.core :as q]
             [quil.middleware :as m]
             [connect4.game :as game]))
@@ -183,4 +184,4 @@
     :mouse-moved mouse-moved
     :mouse-clicked mouse-clicked
     :middleware [m/fun-mode]
-    :features [:keep-on-top]))
+    :features [:keep-on-top :exit-on-close]))
