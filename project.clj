@@ -8,5 +8,7 @@
                  [quil "4.3.1563"]]
   :main ^:skip-aot connect4.core
   :aliases {"gui" ["run" "-m" "connect4.gui"]}
+  ; dark macOS title bar for the GUI window; ignored on other platforms
+  :jvm-opts ["-Dapple.awt.application.appearance=NSAppearanceNameDarkAqua"]
   :target-path "target/%s"
   :profiles {:uberjar {:aot :all}})
