@@ -16,11 +16,11 @@
 
 ;; Colors
 (def COLOR-BOARD [30 100 180])      ; Blue board
-(def COLOR-EMPTY [240 240 255])     ; Light gray for empty slots
+(def COLOR-EMPTY [0 0 0])           ; Black for empty slots
 (def COLOR-X [220 50 50])           ; Red for X
 (def COLOR-O [50 200 220])          ; Cyan for O
-(def COLOR-BG [250 250 250])        ; White background
-(def COLOR-TEXT [50 50 50])         ; Dark gray text
+(def COLOR-BG [0 0 0])              ; Black background
+(def COLOR-TEXT [255 255 255])      ; White text
 (def COLOR-HOVER [255 255 150 128]) ; Yellow hover highlight (with alpha)
 
 ;; Game state management
