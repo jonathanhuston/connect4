@@ -131,15 +131,12 @@
 
 (defn update-state [state]
   "Update state each frame"
-  ; If it's AI's turn and game is not over, make AI move
-  (if (and (not (:game-over state))
-           (not= (:current-player state) (:human-player state))
-           (not (:ai-thinking state)))
-    ; Set thinking flag, then do AI move on next frame
-    (if (:ai-thinking state)
-      (ai-move state)
-      (assoc state :ai-thinking true))
-    state))
+  ; One frame shows "AI is thinking..." before the blocking search runs
+  (cond
+    (or (:game-over state)
+        (= (:current-player state) (:human-player state))) state
+    (:ai-thinking state) (ai-move state)
+    :else (assoc state :ai-thinking true)))
 
 (defn draw-state [state]
   "Draw the current state"

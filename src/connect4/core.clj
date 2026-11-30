@@ -61,13 +61,10 @@
 
 ;; AI move with optional score display
 (defn computer-move [board player]
-  (if @show-score
-    (let [score-printer (fn [p col score]
-                          (println (printed-piece p) (inc col) (float score)))]
-      ;; We need to hook into the minimax to show scores, so we'll just use best-move
-      ;; and let the game logic handle it - for now, keeping it simple
-      (game/best-move board player))
-    (game/best-move board player)))
+  (game/best-move board player
+                  (when @show-score
+                    (fn [p col score]
+                      (println (printed-piece p) (inc col) (float score))))))
 
 ;; main game loop
 (defn game-loop [board player human-playing? human-turn?]

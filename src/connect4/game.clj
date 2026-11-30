@@ -80,24 +80,30 @@
        (score-callback player column this-score))
      this-score)))
 
-(defn minimax [board valid-moves player depth alpha beta scores]
+(defn minimax [board valid-moves player depth alpha beta scores score-callback]
   (if (seq valid-moves)
     (let [move (first valid-moves)
-          s (score board move player depth alpha beta)
+          s (score board move player depth alpha beta score-callback)
           new-alpha (if (= player :x) (max s alpha) alpha)
           new-beta (if (= player :o) (min s beta) beta)
           remaining-moves (if (> new-alpha new-beta) nil (rest valid-moves))]
-      (recur board remaining-moves player depth new-alpha new-beta (conj scores [move s])))
+      (recur board remaining-moves player depth new-alpha new-beta (conj scores [move s]) score-callback))
     scores))
 
-(defn -best-move [board player depth alpha beta]
-  (let [valid-moves (free-columns board)
-        scores (minimax board valid-moves player depth alpha beta [])
-        sorted-scores (sort-by #(second %) (if (= player :x) > <) (shuffle scores))]
-    (first (first sorted-scores))))
+(defn -best-move
+  ([board player depth alpha beta]
+   (-best-move board player depth alpha beta nil))
+  ([board player depth alpha beta score-callback]
+   (let [valid-moves (free-columns board)
+         scores (minimax board valid-moves player depth alpha beta [] score-callback)
+         sorted-scores (sort-by #(second %) (if (= player :x) > <) (shuffle scores))]
+     (first (first sorted-scores)))))
 
-(defn best-move [board player]
-  (-best-move board player 0 NINF INF))
+(defn best-move
+  ([board player]
+   (best-move board player nil))
+  ([board player score-callback]
+   (-best-move board player 0 NINF INF score-callback)))
 
 ;; Initialization
 (defn init-four-in-a-row!
